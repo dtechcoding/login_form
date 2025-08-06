@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>pChatApp Login</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Rubik&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0f0f0f;
+      overflow: hidden;
+      position: relative;
+      height: 100vh;
+    }
+
+    .floating-shapes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-shapes span {
+      position: absolute;
+      display: block;
+      width: 20px;
+      height: 20px;
+      background: rgba(0, 255, 255, 0.3);
+      animation: float 10s linear infinite;
+      border-radius: 50%;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(100vh) scale(0.5); opacity: 0;}
+      100% {transform: translateY(-10vh) scale(1.5); opacity: 1;}
+    }
+
+    .login-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-box {
+      backdrop-filter: blur(15px);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 90%;
+      color: white;
+      position: relative;
+      z-index: 2;
+      animation: shadowSpin 5s linear infinite;
+      box-shadow: 0 0 30px rgba(0,255,255,0.2);
+    }
+
+    @keyframes shadowSpin {
+      0% {box-shadow: 0 0 30px rgba(0,255,255,0.2);}
+      25% {box-shadow: -20px 20px 30px rgba(0,255,255,0.1);}
+      50% {box-shadow: -30px -30px 30px rgba(0,255,255,0.3);}
+      75% {box-shadow: 20px -20px 30px rgba(0,255,255,0.15);}
+      100% {box-shadow: 0 0 30px rgba(0,255,255,0.2);}
+    }
+
+    .login-box h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 26px;
+      text-align: center;
+      margin-bottom: 10px;
+      color: cyan;
+      position: relative;
+    }
+
+    .underline {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, cyan, transparent);
+      animation: underlineSlide 4s infinite ease-in-out;
+      margin: 0 auto 30px auto;
+    }
+
+    @keyframes underlineSlide {
+      0% {transform: scaleX(0);}
+      50% {transform: scaleX(1);}
+      100% {transform: scaleX(0);}
+    }
+
+    .form-control {
+      background-color: #111 !important;
+      color: white;
+      border: 1px solid #333;
+      border-radius: 10px;
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 10px cyan;
+      border-color: cyan;
+    }
+
+    .btn-login {
+      background: linear-gradient(to right, #00f2fe, #4facfe);
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .btn-login:hover {
+      box-shadow: 0 0 20px #00f2fe;
+      transform: scale(1.05);
+    }
+
+    .typing-text {
+      text-align: center;
+      margin-top: 15px;
+      height: 24px;
+      font-size: 14px;
+      color: cyan;
+    }
+
+    .typewriter span {
+      border-right: 2px solid cyan;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+      animation: typing 3s steps(30, end) infinite, blink 0.7s infinite;
+    }
+
+    @keyframes typing {
+      0% { width: 0 }
+      50% { width: 100% }
+      100% { width: 0 }
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: transparent }
+      50% { border-color: cyan }
+    }
+
+    @media (max-width: 480px) {
+      .login-box {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-shapes">
+    <!-- Multiple random circles -->
+    <span style="left: 5%; animation-delay: 0s;"></span>
+    <span style="left: 25%; animation-delay: 2s;"></span>
+    <span style="left: 45%; animation-delay: 4s;"></span>
+    <span style="left: 65%; animation-delay: 6s;"></span>
+    <span style="left: 85%; animation-delay: 8s;"></span>
+    <span style="left: 15%; animation-delay: 3s;"></span>
+    <span style="left: 35%; animation-delay: 5s;"></span>
+    <span style="left: 75%; animation-delay: 7s;"></span>
+  </div>
+
+  <div class="login-wrapper">
+    <div class="login-box">
+      <h2>Welcome to pChatApp</h2>
+      <div class="underline"></div>
+
+      <form>
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Username or Email" required />
+        </div>
+        <div class="mb-3">
+          <input type="password" class="form-control" placeholder="Password" required />
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-login">Login</button>
+        </div>
+      </form>
+
+      <div class="typing-text typewriter mt-3">
+        <span id="forgot"></span>
+      </div>
+      <div class="typing-text typewriter">
+        <span id="signup"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const texts1 = ["Forgot Password?"];
+    const texts2 = ["Don't have an account? Sign up"];
+
+    let i1 = 0, i2 = 0;
+
+    function typeEffect(id, texts, delay) {
+      const element = document.getElementById(id);
+      let index = 0;
+      setInterval(() => {
+        element.textContent = texts[index];
+        index = (index + 1) % texts.length;
+      }, delay);
+    }
+
+    typeEffect("forgot", texts1, 4000);
+    typeEffect("signup", texts2, 5000);
+  </script>
+
+</body>
+</html>
